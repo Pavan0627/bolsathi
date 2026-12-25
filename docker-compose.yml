@@ -1,0 +1,53 @@
+name: bolsathi
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bolsathi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: bolsathi
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bolsathi -d bolsathi"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # Full stack in containers: docker compose --profile app up --build
+  migrate:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: bolsathi-api
+    command: ["node", "src/db/migrate.ts"]
+    env_file: &settings [.env]
+    environment: &api-env
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      DATABASE_URL: postgresql://bolsathi:${POSTGRES_PASSWORD}@postgres:5432/bolsathi
+      API_PORT: 4000
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: [app]
+    image: bolsathi-api
+    pull_policy: never
+    env_file: *settings
+    environment: *api-env
+    restart: unless-stopped
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: bolsathi-web
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+volumes:
+  postgres_data:

@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* System fonts only: nothing to download, and Indian scripts render natively. */
+@theme {
+  --font-sans: system-ui, "Segoe UI", "Nirmala UI", "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --color-paper: #fbf7f0;
+  --color-card: #fffdf9;
+  --color-ink: #1d2a2b;
+  --color-leaf: #0f6b5c;
+  --color-marigold: #f2b441;
+  --color-brick: #a63a24;
+}
+
+:focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-leaf px-5 py-2 font-semibold text-white hover:bg-leaf/90 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-quiet {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-ink/25 px-4 py-2 font-medium hover:border-leaf hover:text-leaf disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility field {
+  @apply mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-card px-3 py-2;
+}
+@utility card {
+  @apply rounded-xl border border-ink/12 bg-card p-5;
+}
+
+@keyframes talk { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.mouth, .eyes { transform-box: fill-box; transform-origin: center; }
+.mouth-talking { animation: talk 0.28s ease-in-out infinite; }
+.eyes { animation: blink 5s infinite; }
+@media (prefers-reduced-motion: reduce) { .mouth-talking, .eyes { animation: none; } }

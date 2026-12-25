@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798188632226,
+      "tag": "0000_funny_stryfe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798189611667,
+      "tag": "0001_elite_nova",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798191042802,
+      "tag": "0002_absent_trish_tilby",
+      "breakpoints": true
+    }
+  ]
+}

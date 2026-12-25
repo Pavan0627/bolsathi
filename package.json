@@ -1,0 +1,26 @@
+{
+  "name": "bolsathi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d --wait postgres",
+    "db:generate": "npm run db:generate -w @bolsathi/api",
+    "db:migrate": "npm run db:migrate -w @bolsathi/api",
+    "dev:api": "npm run dev -w @bolsathi/api",
+    "dev:web": "npm run dev -w @bolsathi/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "test:integration": "npm run test:integration -w @bolsathi/api",
+    "build": "npm run build -w @bolsathi/web"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

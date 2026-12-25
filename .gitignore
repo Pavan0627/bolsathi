@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.tools/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+*.log
+
+# Personal details and keys: never upload these
+private/
+client_secret*.json
+*.pem
+*.key
+*.dump
+*.zip
