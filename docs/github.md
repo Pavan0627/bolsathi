@@ -46,7 +46,7 @@ username in the address: `https://YOUR-USERNAME@github.com/YOUR-USERNAME/bolsath
 ## Share it
 
 - Private repository: *Settings > Collaborators > Add people*.
-- They follow the [setup guide](setup.md) with their own `.env` and AI key.
+- They follow the [setup guide](../SETUP.md) with their own `.env` and AI key.
 
 ## If a key is ever pushed
 

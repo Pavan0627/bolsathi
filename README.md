@@ -14,6 +14,8 @@ An English speaking coach that explains things in the learner's own language.
 
 ## Set it up
 
+New laptop? Follow **[SETUP.md](SETUP.md)** from step 1. If Docker is already installed:
+
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), open and running.
 
 1. In this folder, copy the settings file:
@@ -69,7 +71,7 @@ strong `POSTGRES_PASSWORD`, password reset emails turned on, and backups.
 
 | Guide | For |
 | --- | --- |
-| [Setup](docs/setup.md) | Installing on any computer, step by step, with fixes for common problems |
+| [Setup](SETUP.md) | A new laptop from start to finish, step by step, with fixes for common problems |
 | [Features](docs/features.md) | Turning on live calls, video, Google login and reset emails |
 | [GitHub](docs/github.md) | Putting it on your own GitHub account and sharing it |
 | [Configuration](docs/configuration.md) | Every setting, and other AI providers |
